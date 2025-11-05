@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SPAC Enterpises — Your property challenges, our expert solution</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#ffffff;
+      --nav-bg: rgba(255,255,255,0.85);
+      --primary:#0b2b4a; /* dark blue */
+      --accent:#c39a2b;  /* gold */
+      --muted:#6b7280;
+      --radius:14px;
+      --maxwidth:1100px;
+      --glass: rgba(255,255,255,0.7);
+    }
+
+    /* Base */
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:"Poppins",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial;
+      background:var(--bg);
+      color:var(--primary);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      line-height:1.5;
+    }
+
+    a{color:inherit;text-decoration:none}
+    .container{max-width:var(--maxwidth);margin:0 auto;padding:0 20px}
+
+    /* NAV */
+    header{
+      position:fixed;left:0;right:0;top:0;z-index:30;
+      background:linear-gradient(180deg,var(--nav-bg), rgba(255,255,255,0.5));
+      backdrop-filter: blur(6px);
+      border-bottom:1px solid rgba(11,43,74,0.06);
+    }
+    nav{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:var(--maxwidth);margin:0 auto;padding:0 20px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{
+      width:60px;height:48px;border-radius:10px;background:linear-gradient(180deg,var(--primary),#0d3a5a);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:18px;
+      box-shadow: 0 6px 18px rgba(11,43,74,0.12);
+    }
+    .brand h1{font-size:16px;margin:0}
+    .brand p{margin:0;font-size:12px;color:var(--muted)}
+
+    .nav-links{display:flex;gap:18px;align-items:center}
+    .nav-links a{font-weight:600;color:var(--primary);padding:8px 10px;border-radius:8px}
+    .cta-btn{background:linear-gradient(90deg,var(--accent),#f0b84a);padding:10px 14px;border-radius:10px;color:#062033;font-weight:700;box-shadow:0 8px 24px rgba(195,154,43,0.12)}
+
+    /* HERO */
+    .hero{
+      position:relative;
+      height:86vh;
+      min-height:560px;
+      display:flex;
+      align-items:center;
+      color:white;
+      overflow:hidden;
+
+
+    }
+    .hero video{
+      position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+      transform:scale(1.05);
+      filter:contrast(0.9) saturate(0.9) brightness(0.55);
+    }
+    .hero::after{
+      content:"";
+      position:absolute;inset:0;
+      background:linear-gradient(180deg, rgba(6,32,55,0.28), rgba(6,32,55,0.5));
+		
+	}
+    .hero .hero-inner{position:relative;z-index:2;width:100%}
+    .hero-grid{display:flex;align-items:center;justify-content:space-between;gap:40px}
+    .hero-left{max-width:650px}
+    h2.hero-title{font-size:40px;line-height:1.05;margin:0 0 12px;font-weight:700}
+    p.tagline{font-size:18px;margin:0 0 18px;color:rgba(255,255,255,0.95)}
+    .hero-actions{display:flex;gap:12px;align-items:center}
+    .muted-note{font-size:13px;color:rgba(255,255,255,0.9)}
+
+    /* Cards / sections */
+    section{padding:64px 0}
+    .about{
+      display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(11,43,74,0.03), rgba(11,43,74,0.01));
+      border-radius:16px;padding:22px;border:1px solid rgba(11,43,74,0.06);
+    }
+
+    /* Services grid */
+    .services-grid{
+      display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+    }
+
+    .service-card{
+      display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:12px;background:white;border:1px solid rgba(11,43,74,0.04);box-shadow:0 6px 18px rgba(11,43,74,0.04);
+    }
+    .service-icon{width:56px;height:56px;border-radius:10px;background:linear-gradient(180deg,rgba(11,43,74,0.06),rgba(11,43,74,0.02));display:flex;align-items:center;justify-content:center}
+    .service-card h4{margin:0 0 6px}
+    .service-card p{margin:0;color:var(--muted);font-size:14px}
+
+    /* Why choose us */
+    .why-list{display:flex;gap:14px;flex-wrap:wrap}
+    .why-item{flex:1;min-width:220px;padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(195,154,43,0.06), rgba(11,43,74,0.02));border:1px solid rgba(11,43,74,0.04)}
+
+    /* Contact */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:22px;align-items:start}
+    form{display:flex;flex-direction:column;gap:12px}
+    input,textarea{
+      padding:12px;border-radius:10px;border:1px solid rgba(11,43,74,0.08);font-size:14px;font-family:inherit;
+    }
+    button[type="submit"]{background:var(--primary);color:white;padding:12px;border-radius:10px;border:0;font-weight:700}
+
+    /* Footer */
+    footer{padding:28px 0;border-top:1px solid rgba(11,43,74,0.04);color:var(--muted)}
+    .socials{display:flex;gap:10px;align-items:center}
+
+    /* Animations & responsive */
+    .fade-in{opacity:0;transform:translateY(12px);transition:all 700ms cubic-bezier(.2,.9,.3,1)}
+    .fade-in.show{opacity:1;transform:none}
+    @media (max-width:980px){
+      .services-grid{grid-template-columns:repeat(2,1fr)}
+      .hero-grid{flex-direction:column;align-items:flex-start}
+      .contact-grid{grid-template-columns:1fr}
+    }
+    @media (max-width:600px){
+      .nav-links{display:none}
+      header{height:68px}
+      h2.hero-title{font-size:28px}
+      .services-grid{grid-template-columns:1fr}
+      .brand p{display:none}
+      .logo{width:44px;height:44px}
+    }
+
+    /* small helper */
+    .muted{color:var(--muted)}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:rgba(11,43,74,0.06);font-weight:600;color:var(--primary)}
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <header role="banner" aria-label="Main header">
+    <nav class="container" role="navigation">
+      <div class="brand" aria-hidden="false">
+        <div class="logo">SPAC</div>
+        <div>
+          <h1 style="font-size:15px;margin-bottom:2px">SPAC Enterpises</h1>
+          <p style="color:var(--muted);font-size:12px;margin:0">Your property challenges, our expert solution</p>
+        </div>
+      </div>
+
+      <div class="nav-links" aria-hidden="false">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#contact">Contact</a>
+        <a class="cta-btn" href="#contact">Get Consultation</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero" id="home" aria-label="Hero section">
+      <!-- Background video: replace src with actual video path -->
+
+      <div class="hero-inner container">
+        <div class="hero-grid">
+          <div class="hero-left fade-in">
+            <p class="pill">Trusted Property Advisors</p>
+            <h2 class="hero-title">Property Solution Hub</h2>
+            <p class="tagline">Your property challenges, our expert solution — legal paperwork, site selection, valuation, buying, selling, leasing and dispute consultation — end-to-end support.</p>
+
+            <div class="hero-actions" style="margin-top:18px">
+              <a href="#contact" class="cta-btn" aria-label="Get consultation">Get Consultation</a>
+              <a href="mailto:spac.enterprises171@gmail.com" class="muted-note" style="margin-left:8px;background:transparent;padding:8px 10px;border-radius:8px;color:white;border:1px solid rgba(255,255,255,0.06)">Email Us</a>
+            </div>
+
+            <div style="margin-top:16px;color:rgba(255,255,255,0.9);font-size:14px">
+              <strong>Phone:</strong> +91 99233 78607 / +91 80879 67293
+            </div>
+          </div>
+
+          <!-- Right visual (small card) -->
+          <div style="margin-left:auto;min-width:280px" class="fade-in">
+            <div class="card" style="padding:20px;backdrop-filter: blur(4px);">
+              <h3 style="margin:0 0 8px;color:var(--accent)">Why choose us</h3>
+              <p style="margin:0 0 12px;color:var(--muted)">Expertise across leasing, retail & commercial sites, transparent process and end-to-end execution.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <div class="pill">Legal Support</div>
+                <div class="pill">Site Selection</div>
+                <div class="pill">Valuation</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="container" aria-label="About us">
+      <div class="about fade-in" style="align-items:flex-start">
+        <div style="flex:1;min-width:320px">
+          <h3>About Property Solution Hub</h3>
+          <p class="muted">We simplify property leasing and property management by offering transparent, reliable and end-to-end solutions — from site identification to agreement finalization. Our team of dedicated property professionals is focused on quality, transparency and efficient client service.</p>
+          <p class="muted"><strong>Mission:</strong> To provide clients the best property leasing and rental services while continuously improving and innovating for a smooth experience. <br><strong>Vision:</strong> To serve thousands across India, becoming a preferred property solution provider.</p>
+        </div>
+
+        <div style="width:320px">
+          <div class="card">
+            <h4 style="margin:0 0 6px">Team Overview</h4>
+            <p class="muted" style="margin:0 0 10px">Dedicated property professionals and partners trained in property management, client handling, retail & commercial leasing.</p>
+            <div style="font-size:13px;color:var(--muted)">
+              <strong>Qualities:</strong>
+              <ul style="margin:8px 0 0;padding-left:18px">
+                <li>Professional & reliable</li>
+                <li>Quality & transparency focused</li>
+                <li>Efficient & client-oriented</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="container" aria-label="Our services">
+      <h3 class="fade-in">Our Services</h3>
+      <p class="muted fade-in" style="max-width:760px">Complete property-related services — from purchase and leasing support to legal documentation and dispute consultation. Cards below highlight our key offerings.</p>
+
+      <div style="height:18px"></div>
+
+      <div class="services-grid fade-in">
+        <!-- Service 1 -->
+        <div class="service-card">
+          <div class="service-icon" aria-hidden="true">
+            <!-- Building SVG -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <rect x="3" y="3" width="6" height="18" rx="1.2" stroke="currentColor" stroke-width="1.2"></rect>
+              <rect x="10" y="7" width="11" height="14" rx="1.2" stroke="currentColor" stroke-width="1.2"></rect>
+            </svg>
+          </div>
+          <div>
+            <h4>Buying & Selling Assistance</h4>
+            <p>End-to-end support for property purchases and sales — negotiation, paperwork and closure guidance.</p>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <!-- Document icon -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M7 2h7l5 5v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1z" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M12 2v6h6" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Legal & Documentation</h4>
+            <p>Registration, compliance checks, agreement drafting and end-to-end paperwork handling.</p>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <!-- Map pin -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M12 21s8-5.5 8-11a8 8 0 1 0-16 0c0 5.5 8 11 8 11z" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="12" cy="10" r="2.5" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Site Location & Search</h4>
+            <p>We find ideal site locations aligned to budget, footfall and business needs.</p>
+          </div>
+        </div>
+
+        <!-- Service 4 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <!-- Price tag -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M20 10.5V20a1 1 0 0 1-1 1H4l-2-2V6a1 1 0 0 1 1-1h9.5" stroke="currentColor" stroke-width="1.2"/>
+              <circle cx="17.5" cy="7.5" r="1" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Costing & Valuation</h4>
+            <p>Accurate valuation guidance and costing estimates to help you decide with confidence.</p>
+          </div>
+        </div>
+
+        <!-- Service 5 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <!-- Handshake / support -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M2 12s3-4 6-4h8s3 0 5 3" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M3 21s3-2 6-2h6s3 0 5 2" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Leasing & Rental Support</h4>
+            <p>Assistance with lease agreements, negotiations, tenant sourcing and closing deals.</p>
+          </div>
+        </div>
+
+        <!-- Service 6 -->
+        <div class="service-card">
+          <div class="service-icon">
+            <!-- Gavel or dispute -->
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+              <path d="M6 15l12-12" stroke="currentColor" stroke-width="1.2"/>
+              <path d="M7 18h10v2H7z" stroke="currentColor" stroke-width="1.2"/>
+            </svg>
+          </div>
+          <div>
+            <h4>Property Dispute Consultation</h4>
+            <p>Experienced counsel and pragmatic solutions for property disputes and resolutions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE US -->
+    <section id="why" class="container" aria-label="Why choose us">
+      <h3 class="fade-in">Why Choose Property Solution Hub</h3>
+
+      <div style="height:12px"></div>
+
+      <div class="why-list fade-in">
+        <div class="why-item">
+          <h4 style="margin:0 0 8px">Expertise</h4>
+          <p class="muted" style="margin:0">Experienced property professionals with practical market knowledge and strong negotiation skills.</p>
+        </div>
+
+        <div class="why-item">
+          <h4 style="margin:0 0 8px">Transparency</h4>
+          <p class="muted" style="margin:0">Clear costing, open communication and reliable paperwork handling.</p>
+        </div>
+
+        <div class="why-item">
+          <h4 style="margin:0 0 8px">Quick Process</h4>
+          <p class="muted" style="margin:0">Efficient site identification, valuation and paperwork to speed up your decisions.</p>
+        </div>
+
+        <div class="why-item">
+          <h4 style="margin:0 0 8px">End-to-End Solutions</h4>
+          <p class="muted" style="margin:0">From site search to registration and dispute consultancy — a single partner.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="container" aria-label="Contact">
+      <h3 class="fade-in">Contact Us</h3>
+      <p class="muted fade-in">Fill the form or reach out directly by phone or email.</p>
+
+      <div style="height:16px"></div>
+
+      <div class="contact-grid fade-in">
+        <!-- Form -->
+        <div>
+          <form onsubmit="handleForm(event)" aria-label="Contact form">
+            <input type="text" id="name" name="name" placeholder="Your name" required>
+            <input type="email" id="email" name="email" placeholder="Your email" required>
+            <input type="text" id="phone" name="phone" placeholder="Phone (optional)">
+            <textarea id="message" name="message" rows="6" placeholder="Tell us about your requirement..." required></textarea>
+            <div style="display:flex;gap:12px;align-items:center">
+              <button type="submit">Send Message</button>
+              <a href="mailto:spac.enterprises171@gmail.com" style="padding:10px 12px;border-radius:8px;border:1px solid rgba(11,43,74,0.06);font-weight:600">Email</a>
+            </div>
+            <p id="formStatus" style="margin-top:10px;font-size:13px;color:var(--muted)"></p>
+          </form>
+        </div>
+
+        <!-- Contact info -->
+        <aside class="card" style="min-height:180px">
+          <h4 style="margin:0 0 8px">Get in touch</h4>
+          <p class="muted" style="margin:0 0 10px">For quick response, call or email us. Profiles and client references available on request.</p>
+
+          <div style="margin-top:12px">
+            <p style="margin:6px 0"><strong>Phone:</strong> +91 99233 78607 / +91 80879 67293</p>
+            <p style="margin:6px 0"><strong>Email:</strong> <a href="mailto:spac.enterprises171@gmail.com">spac.enterprises171@gmail.com</a></p>
+            <p style="margin:6px 0"><strong>Website:</strong> <a href="http://www.spacenterprises.co.in" target="_blank" rel="noopener">spacenterprises.co.in</a></p>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="container" role="contentinfo">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+        <div>
+          <strong>Property Solution Hub</strong> <span class="muted">— Your property challenges, our expert solution</span>
+          <div class="muted" style="font-size:13px;margin-top:6px">&copy; <span id="year"></span> Property Solution Hub. All rights reserved.</div>
+        </div>
+
+        <div class="socials">
+          <!-- simple social icons (no external libs) -->
+          <a aria-label="LinkedIn" href="#" title="LinkedIn" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid rgba(11,43,74,0.06)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M4 4h4v16H4zM7.5 7.5a2.25 2.25 0 1 0-.001-4.5A2.25 2.25 0 0 0 7.5 7.5zM20 20h-4v-7.5c0-1.9-2-1.75-2 0V20h-4V4h4v2.2c1.6-2.9 6-3 6 1.4V20z" stroke="currentColor" stroke-width="0.7"/></svg></a>
+          <a aria-label="Twitter" href="#" title="Twitter" style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:8px;border:1px solid rgba(11,43,74,0.06)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M20 7.5c-.6.3-1.2.5-1.9.6.7-.4 1.2-1 1.4-1.7-.7.4-1.5.7-2.3.9C16.6 6 15.8 5.6 14.9 5.6c-1.5 0-2.7 1.2-2.7 2.7 0 .2 0 .4.1.6C9.4 8.8 7.1 7.6 5.4 5.6c-.2.4-.3.9-.3 1.4 0 .9.5 1.8 1.2 2.3-.5 0-1-.2-1.4-.4v.1c0 1.3.9 2.4 2.1 2.7-.4.1-.9.1-1.3.1-.3 0-.6 0-.9-.1.6 2 2.5 3.5 4.6 3.6-1.6 1.3-3.7 2-6 2-.4 0-.8 0-1.1-.1 2.2 1.4 4.8 2.2 7.6 2.2 9.1 0 14-7.6 14-14v-.6c1-.7 1.8-1.6 2.5-2.5-.9.4-1.9.7-3 1z" stroke="currentColor" stroke-width="0.6"/></svg></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // set current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple form handler (static site). Uses mailto fallback.
+    function handleForm(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const phone = document.getElementById('phone').value.trim();
+      const message = document.getElementById('message').value.trim();
+      const status = document.getElementById('formStatus');
+
+      if(!name||!email||!message){ status.textContent = 'Please fill required fields.'; return; }
+
+      // Build mailto link (limited length). This is a no-backend approach.
+      const subject = encodeURIComponent('Consultation request from ' + name);
+      const body = encodeURIComponent(
+        'Name: ' + name + '\\n' +
+        'Email: ' + email + '\\n' +
+        'Phone: ' + phone + '\\n\\n' +
+        'Message:\\n' + message
+      );
+
+      const mailto = 'mailto:spac.enterprises171@gmail.com?subject=' + subject + '&body=' + body;
+
+      // attempt to open default mail client
+      window.location.href = mailto;
+
+      status.textContent = 'Your email client should open. If not, contact us at spac.enterprises171@gmail.com';
+    }
+
+    // IntersectionObserver for fade-in elements (light scroll animation)
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(entry=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add('show');
+          obs.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.12});
+
+    document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+    // Small progressive enhancement: pause video on mobile to save bandwidth
+    const vid = document.getElementById('bgvid');
+    function shouldAutoplayVideo(){
+      try{
+        const mq = window.matchMedia('(max-width:600px)');
+        return !mq.matches;
+      }catch(e){ return true; }
+    }
+    if(!shouldAutoplayVideo()){
+      // hide video if small screen
+      vid.pause();
+      vid.style.display = 'none';
+      document.querySelector('.hero').style.background = 'linear-gradient(180deg,#06203355,#06203399)';
+    }
+  </script>
+</body>
+</html>
